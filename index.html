@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Audio Player</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            width: 220px;
+        }
+
+        #progress {
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>movie intro (MA 1)</h2>
+
+    <!-- Audio Element -->
+    <audio id="audio" src="audio1.mp3"></audio>
+
+    <!-- Controls -->
+    <div>
+        <button onclick="playAudio()">Play</button>
+        <button onclick="pauseAudio()">Pause</button>
+        <button onclick="muteAudio()">Mute / Unmute</button>
+        <button onclick="skipBackward()">⏪ -10s</button>
+        <button onclick="skipForward()">⏩ +10s</button>
+        <button onclick="toggleLoop()">Loop</button>
+    </div>
+
+    <br>
+
+    <!-- Volume -->
+    <label>Volume:</label><br>
+    <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+
+    <br><br>
+
+    <!-- Progress Bar -->
+    <input type="range" id="progress" min="0" value="0">
+
+    <br><br>
+
+    <!-- Time Display -->
+    <p>
+        Time: <span id="currentTime">0</span> /
+        <span id="duration">0</span> sec
+    </p>
+
+    <p><small>Tip: Press SPACE to Play/Pause</small></p>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
